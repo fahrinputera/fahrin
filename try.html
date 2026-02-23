@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Envelope Wish</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f8cdda, #1d2b64);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.container {
+    position: relative;
+    cursor: pointer;
+}
+
+/* Envelope Base */
+.envelope {
+    width: 250px;
+    height: 150px;
+    background: #ff6f91;
+    position: relative;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* Envelope Flap */
+.flap {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-left: 125px solid transparent;
+    border-right: 125px solid transparent;
+    border-top: 80px solid #ff8fab;
+    transform-origin: top;
+    transition: transform 0.6s ease;
+}
+
+/* Paper */
+.paper {
+    position: absolute;
+    width: 220px;
+    height: 130px;
+    background: white;
+    top: 10px;
+    left: 15px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 15px;
+    box-sizing: border-box;
+    transform: translateY(100%);
+    transition: transform 0.6s ease;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* Open animation */
+.container.open .flap {
+    transform: rotateX(180deg);
+}
+
+.container.open .paper {
+    transform: translateY(-40px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" onclick="openEnvelope()">
+    <div class="envelope">
+        <div class="flap"></div>
+        <div class="paper">
+            💖 Happy Birthday! <br>
+            May all your dreams come true ✨
+        </div>
+    </div>
+</div>
+
+<script>
+function openEnvelope() {
+    document.querySelector('.container').classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
